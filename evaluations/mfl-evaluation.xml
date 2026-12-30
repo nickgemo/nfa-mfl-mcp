@@ -1,0 +1,48 @@
+<!--
+  LLM evaluation for mfl-mcp-server (see the mcp-builder evaluation guide).
+  Answers depend on YOUR league, so fill each <answer> by solving the question
+  yourself with the tools, and only use COMPLETED past seasons so answers never change.
+  Replace SEASON with a finished season (e.g. 2025).
+-->
+<evaluation>
+  <qa_pair>
+    <question>In the SEASON season of my default league, which franchise finished first in the standings? Answer with the team name exactly as MFL shows it.</question>
+    <answer>FILL_ME</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>In the SEASON rookie draft of my default league, which player was selected with pick 1.01? Answer with the player's full name.</question>
+    <answer>FILL_ME</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many total points did my franchise score in week 3 of the SEASON season? Answer with the number rounded to two decimals.</question>
+    <answer>FILL_ME</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which linebacker on my SEASON end-of-season roster scored the most year-to-date fantasy points? Answer with the player's full name.</question>
+    <answer>FILL_ME</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many trades were completed in my default league during the SEASON season? Answer with a number.</question>
+    <answer>FILL_ME</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which franchise in my default league owned the most first-round picks in the draft year after SEASON, as of the end of the SEASON season? Answer with the team name.</question>
+    <answer>FILL_ME</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Who was the youngest player (by birthdate) on my SEASON roster at the end of that season? Answer with the player's full name.</question>
+    <answer>FILL_ME</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>In week 1 of the SEASON season, what was the combined score of both teams in my franchise's matchup? Answer with the number rounded to two decimals.</question>
+    <answer>FILL_ME</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which NFL team had the most players rostered on my franchise at the end of the SEASON season? Answer with MFL's three-letter team code.</question>
+    <answer>FILL_ME</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What was the points-for total of the franchise that finished last in the SEASON standings of my default league? Answer with the number rounded to two decimals.</question>
+    <answer>FILL_ME</answer>
+  </qa_pair>
+</evaluation>

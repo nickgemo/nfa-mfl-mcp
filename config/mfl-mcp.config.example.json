@@ -1,0 +1,27 @@
+{
+  "userAgent": "YOUR_REGISTERED_CLIENT_NAME",
+  "defaultLeague": "dynasty",
+  "leagues": [
+    {
+      "alias": "dynasty",
+      "name": "My Dynasty IDP League",
+      "leagueId": "12345",
+      "franchiseId": "0007",
+      "defaultSeason": 2026,
+      "seasons": {
+        "2026": { "apiKey": "PASTE_2026_KEY_HERE" },
+        "2025": { "apiKey": "PASTE_2025_KEY_HERE" },
+        "2024": { "apiKey": "env:MFL_KEY_DYNASTY_2024" }
+      }
+    },
+    {
+      "alias": "redraft",
+      "leagueId": "67890",
+      "franchiseId": "0003",
+      "seasons": {
+        "2026": { "apiKey": "PASTE_KEY_HERE" },
+        "2025": { "apiKey": "PASTE_KEY_HERE", "leagueId": "54321", "franchiseId": "0052" }
+      }
+    }
+  ]
+}

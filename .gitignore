@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.mcpb
+.env
+.env.*
+!.env.example
+# Never commit real league configs or API keys
+config.json
+mfl-mcp.config.json
+**/secrets*
+.mfl-mcp/
+*.log
+.DS_Store
+
+.openai/hosting.json
+.dev.vars
+.wrangler/

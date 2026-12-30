@@ -1,0 +1,71 @@
+{
+  "name": "nfa-mfl-mcp",
+  "version": "1.0.0",
+  "description": "Read-only MyFantasyLeague tools for National Football Alliance with optional franchise selection, cap scenarios, trade research and waiver comparisons.",
+  "homepage": "https://github.com/nickgemo/nfa-mfl-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nickgemo/nfa-mfl-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nickgemo/nfa-mfl-mcp/issues"
+  },
+  "author": "gsypolt",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mfl-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "config/mfl-mcp.config.example.json",
+    "config/league.json"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('dist/index.js', 0o755)\" && node scripts/build-node.mjs",
+    "prepare": "npm run build",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js serve --http",
+    "dev": "tsx src/index.ts",
+    "setup": "node dist/index.js setup",
+    "doctor": "node dist/index.js doctor",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "test": "npm run test:node && npm run test:worker",
+    "pack:mcpb": "npm run build && npx -y @anthropic-ai/mcpb pack . mfl-mcp-server.mcpb",
+    "clean": "rm -rf dist",
+    "build:worker": "node worker/build.mjs",
+    "test:worker": "npm run build:worker && node --test worker/*.test.mjs",
+    "test:node": "npm run build && node test/e2e.mock.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "myfantasyleague",
+    "mfl",
+    "fantasy-football",
+    "dynasty",
+    "idp",
+    "claude",
+    "chatgpt",
+    "gemini"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.1",
+    "express": "^5.2.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "esbuild": "0.28.2"
+  },
+  "private": true
+}

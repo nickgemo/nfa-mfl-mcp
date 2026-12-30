@@ -1,0 +1,195 @@
+{
+  "manifest_version": "0.3",
+  "name": "nfa-mfl-mcp",
+  "display_name": "NFA MFL",
+  "version": "1.0.0",
+  "description": "Read-only MyFantasyLeague tools for National Football Alliance with optional franchise selection, cap scenarios, trade research and waiver comparisons.",
+  "long_description": "Read-only access to MyFantasyLeague.com leagues, including private dynasty and IDP leagues. Look up your roster, any team's roster, the full player database with ages and draft capital, standings, schedules, trades and waiver moves, future draft picks, injuries, free agents, and fantasy points. Supports the current season and previous seasons (each season has its own MFL API key).",
+  "author": {
+    "name": "gsypolt"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nickgemo/nfa-mfl-mcp.git"
+  },
+  "homepage": "https://github.com/nickgemo/nfa-mfl-mcp#readme",
+  "documentation": "https://github.com/nickgemo/nfa-mfl-mcp#readme",
+  "support": "https://github.com/nickgemo/nfa-mfl-mcp/issues",
+  "license": "MIT",
+  "keywords": [
+    "fantasy football",
+    "myfantasyleague",
+    "mfl",
+    "dynasty",
+    "idp"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "MFL_LEAGUE_ID": "${user_config.league_id}",
+        "MFL_FRANCHISE_ID": "${user_config.franchise_id}",
+        "MFL_SEASON": "${user_config.season}",
+        "MFL_API_KEY": "${user_config.api_key}",
+        "MFL_PREVIOUS_SEASON_API_KEY": "${user_config.previous_season_api_key}",
+        "MFL_CONFIG": "${user_config.config_file}",
+        "MFL_USER_AGENT": "${user_config.api_client_name}"
+      }
+    }
+  },
+  "user_config": {
+    "api_client_name": {
+      "type": "string",
+      "title": "MFL API client name",
+      "description": "Optional registered MFL API client name.",
+      "required": false
+    },
+    "league_id": {
+      "type": "string",
+      "title": "League ID",
+      "description": "Optional override for the bundled league.",
+      "required": false
+    },
+    "franchise_id": {
+      "type": "string",
+      "title": "Your franchise ID",
+      "description": "Your team's 4-digit ID, e.g. 0007. Lets you say \"my roster\". See the README to find it.",
+      "required": false
+    },
+    "season": {
+      "type": "string",
+      "title": "Current season",
+      "description": "Season year, e.g. 2026. Leave blank to use the current MFL season.",
+      "required": false
+    },
+    "api_key": {
+      "type": "string",
+      "title": "API key (current season)",
+      "description": "Required for private leagues. Log in to MFL, open your league, then Help > Developer's API. Copy the APIKEY shown for this season.",
+      "sensitive": true,
+      "required": false
+    },
+    "previous_season_api_key": {
+      "type": "string",
+      "title": "API key (previous season, optional)",
+      "description": "Lets you ask about last season. Get it from the same page while viewing last season's league.",
+      "sensitive": true,
+      "required": false
+    },
+    "config_file": {
+      "type": "file",
+      "title": "Config file (optional, advanced)",
+      "description": "Optional custom config for Node. It replaces the repository preset.",
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "mfl_list_leagues",
+      "description": "List configured leagues and seasons"
+    },
+    {
+      "name": "mfl_get_league",
+      "description": "League settings and teams"
+    },
+    {
+      "name": "mfl_get_roster",
+      "description": "Your roster or any team's roster"
+    },
+    {
+      "name": "mfl_get_players",
+      "description": "Search players, ages, draft capital, ownership"
+    },
+    {
+      "name": "mfl_get_standings",
+      "description": "League standings"
+    },
+    {
+      "name": "mfl_get_schedule",
+      "description": "Matchups and results"
+    },
+    {
+      "name": "mfl_get_transactions",
+      "description": "Trades, adds, drops, waivers"
+    },
+    {
+      "name": "mfl_get_future_draft_picks",
+      "description": "Future draft picks by team"
+    },
+    {
+      "name": "mfl_get_draft_results",
+      "description": "Draft results"
+    },
+    {
+      "name": "mfl_get_injuries",
+      "description": "Injury report for your players"
+    },
+    {
+      "name": "mfl_get_free_agents",
+      "description": "Available players ranked by points"
+    },
+    {
+      "name": "mfl_get_player_scores",
+      "description": "Fantasy points by week or season"
+    },
+    {
+      "name": "mfl_get_live_scoring",
+      "description": "Live matchup scores"
+    },
+    {
+      "name": "mfl_export",
+      "description": "Any other MFL export request (advanced, read-only)"
+    },
+    {
+      "name": "mfl_cap_scenario",
+      "description": "Estimate cap room and simulate salary, contract or roster changes."
+    },
+    {
+      "name": "mfl_trade_comparables",
+      "description": "Look up completed trades with matching players or positions."
+    },
+    {
+      "name": "mfl_trade_partners",
+      "description": "Screen other teams by positional depth and trade activity."
+    },
+    {
+      "name": "mfl_compare_waivers",
+      "description": "Compare available players with a selected roster using league scoring."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "mfl_daily_roster_check",
+      "description": "Injuries, league moves, and pickup ideas",
+      "text": "Run my daily MFL roster check."
+    },
+    {
+      "name": "mfl_weekly_recap",
+      "description": "Weekly league recap",
+      "text": "Write my weekly MFL league recap."
+    },
+    {
+      "name": "mfl_trade_prep",
+      "description": "Dynasty trade prep against another team",
+      "arguments": [
+        "other_team"
+      ],
+      "text": "Help me prepare a dynasty trade with ${arguments.other_team}."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}
